@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Protocolo de Convivencia Escolar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: one working column like a clipboard — choose the falta, read the measures, copy the exhorto summary */
+:root{
+  --bg:#F3F5F2; --surface:#FFFFFF; --line:#D9DED6; --ink:#1B2420; --muted:#5B6660;
+  --accent:#145C4A; --accent-soft:#E2EFEA;
+  --leve:#2E7A4C; --leve-bg:#E5F2E9;
+  --mod:#9A6408; --mod-bg:#FBF0D9;
+  --grave:#B4430E; --grave-bg:#FBE6DA;
+  --muy:#A3201A; --muy-bg:#F9E0DE;
+  --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body:"Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121815; --surface:#1A221E; --line:#2E3832; --ink:#E6ECE8; --muted:#9AA69F;
+  --accent:#6CC7A9; --accent-soft:#1F3A31;
+  --leve:#7CCB98; --leve-bg:#1D3326; --mod:#E8B65A; --mod-bg:#3A2E15;
+  --grave:#F09060; --grave-bg:#3D2418; --muy:#F27C74; --muy-bg:#3F1D1B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121815; --surface:#1A221E; --line:#2E3832; --ink:#E6ECE8; --muted:#9AA69F;
+  --accent:#6CC7A9; --accent-soft:#1F3A31;
+  --leve:#7CCB98; --leve-bg:#1D3326; --mod:#E8B65A; --mod-bg:#3A2E15;
+  --grave:#F09060; --grave-bg:#3D2418; --muy:#F27C74; --muy-bg:#3F1D1B; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:1.6rem;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.15rem;font-weight:700;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-size:.8rem;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.sub{color:var(--muted);margin:4px 0 0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.note{font-size:.9rem;color:var(--muted)}
+input[type=search],input[type=number],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.9rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.group{display:flex;flex-direction:column;gap:6px}
+.ghead{font-family:var(--display);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 0 2px}
+.falta{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;text-align:left;font:inherit;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:8px;padding:8px 10px;cursor:pointer;width:100%}
+.falta:hover{background:var(--bg)}
+.falta[aria-selected=true]{border-color:var(--accent);background:var(--accent-soft)}
+.num{font-family:var(--display);font-weight:700;font-size:.8rem;font-variant-numeric:tabular-nums;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.lv-leve{color:var(--leve);background:var(--leve-bg)} .lv-moderada{color:var(--mod);background:var(--mod-bg)}
+.lv-grave{color:var(--grave);background:var(--grave-bg)} .lv-muy{color:var(--muy);background:var(--muy-bg)}
+.list{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:4px;padding-right:4px}
+.sel{border-left:5px solid var(--accent);padding-left:12px}
+.sel .tag{display:inline-block;margin-bottom:4px}
+.scale{display:flex;flex-wrap:wrap;gap:4px}
+.k{font-family:var(--display);font-weight:700;font-size:.85rem;min-width:40px;text-align:center;padding:6px 4px;border-radius:6px;border:1px solid var(--line);color:var(--muted);opacity:.45}
+.k.in{opacity:1;color:var(--ink);background:var(--bg)}
+.k.sug{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.measures{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.measures li{display:grid;grid-template-columns:48px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.measures b{font-family:var(--display)}
+.who{display:block;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.alert{border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.alert strong{font-family:var(--display)}
+.a-red{background:var(--muy-bg);color:var(--ink);border:1px solid var(--muy)}
+.a-amber{background:var(--mod-bg);color:var(--ink);border:1px solid var(--mod)}
+.a-info{background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.9rem;flex:1 1 180px}
+.summary{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-size:.85rem;white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:12px;overflow-x:auto;margin:0}
+.btn{font:inherit;font-weight:700;background:var(--accent);color:var(--surface);border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+footer{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.falta,.chip{transition:background .15s}}
+.answer{display:flex;flex-direction:column;gap:8px;font-size:1rem}
+.answer p{margin:0}.answer ul{margin:0;padding-left:20px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px}
+.src{font-size:.8rem;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.thread{display:flex;flex-direction:column;gap:12px}.thread:empty{display:none}
+.turn{border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.turn p{margin:0}
+.t-user{background:var(--bg);border:1px solid var(--line)}
+.t-ai{background:var(--accent-soft);border:1px solid var(--line)}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Protocolo de Convivencia</h1>
+    <p class="sub">Secundaria · Manual de Convivencia Escolar para el Estado de Nayarit (P.O. 9 de enero de 2025). Elige la conducta y la app te dice la clasificación, las medidas permitidas y qué anotar en el exhorto.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="h5s" id="askpanel" style="border-color:var(--accent)">
+    <h2 id="h5s"><span class="n">Consulta con IA</span>Cuéntame qué pasó</h2>
+    <p class="note" style="margin:0">Describe la situación completa con tus palabras: qué pasó, dónde, quiénes participaron y si ya había pasado antes. <b>No escribas nombres de alumnos, docentes ni escuelas</b>: el texto se procesa con un servicio de IA de Google. La IA responde solo con documentos oficiales de Nayarit (Manual de Convivencia, protocolos de acoso escolar y de violencia sexual, y leyes estatales) y cita el artículo o apartado.</p>
+    <div class="thread" id="thread" aria-live="polite"></div>
+    <div class="srcs" id="srcs"></div>
+    <label for="askq" class="note" id="asklabel" hidden style="font-weight:600;color:var(--ink)">Agrega más información o pregunta algo más sobre este caso:</label>
+    <textarea id="askq" rows="7" placeholder="Ej.: En el recreo, un alumno de 2° A le quitó el celular a una compañera, grabó un video burlándose de ella y lo subió al grupo de WhatsApp del salón. No es la primera vez: la semana pasada la insultó en clase. La alumna está llorando y no quiere regresar al salón. ¿Qué hago y qué medida aplica?"></textarea>
+    <div class="row"><button class="btn" id="askbtn" type="button">Analizar situación</button><button class="chip" id="newbtn" type="button" hidden>Nueva consulta</button><span class="note" id="askstate"></span></div>
+    <div class="chips" id="askideas" aria-label="Ejemplos"></div>
+  </section>
+
+  <p class="note" style="margin:0">¿Ya sabes cuál es la conducta? Búscala con una palabra en el Paso 1.</p>
+
+  <section class="panel" aria-labelledby="h1s">
+    <h2 id="h1s"><span class="n">Paso 1</span>¿Qué conducta presentó el alumno?</h2>
+    <input type="search" id="q" placeholder="Buscar: celular, riña, groserías, copiar…" aria-label="Buscar conducta">
+    <div class="chips" id="filters" role="group" aria-label="Filtrar por tipo de falta"></div>
+    <div class="list" id="list" role="listbox" aria-label="Faltas"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h2s">
+    <h2 id="h2s"><span class="n">Paso 2</span>Clasificación y medidas</h2>
+    <div id="detail"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h3s">
+    <h2 id="h3s"><span class="n">Paso 3</span>Datos para tu exhorto</h2>
+    <div class="row">
+      <label for="prev">Faltas previas del alumno en el último mes
+        <input type="number" id="prev" min="0" max="20" value="0">
+      </label>
+      <label for="nexh">Exhortos que ya tiene en el ciclo
+        <input type="number" id="nexh" min="0" max="50" value="0">
+      </label>
+    </div>
+    <div>
+      <p class="note" style="margin:0 0 6px">Compromiso acordado o estrategia de solución (toca una idea y edítala):</p>
+      <div class="chips" id="ideas"></div>
+    </div>
+    <textarea id="comp" rows="3" aria-label="Compromiso acordado"></textarea>
+    <pre class="summary" id="sum" aria-live="polite"></pre>
+    <div class="row"><button class="btn" id="copy" type="button">Copiar resumen</button><span class="note" id="copied"></span></div>
+    <p class="note" style="margin:0">Por privacidad, aquí no se escribe el nombre del alumno: ese dato va solo en tu formato en papel. Este resumen no se guarda ni se envía.</p>
+  </section>
+
+
+  <section class="panel" aria-labelledby="h4s">
+    <h2 id="h4s"><span class="n">Ruta</span>Qué hacer, en orden</h2>
+    <ol class="steps">
+      <li>Si hay riesgo inmediato o lesiones, primero atiende y protege a los alumnos; en emergencia llama al <b>911</b>.</li>
+      <li>Informa a la dirección. La denuncia se registra en un acta que redacta el director y puede ser anónima (Manual, Art. 15).</li>
+      <li>Se integra un expediente con el acta, testigos y pruebas (Art. 16).</li>
+      <li>Escucha la versión del alumno antes de decidir la medida, y regístrala en acta (Art. 17).</li>
+      <li>Aplica la medida privilegiando el diálogo; debe ser formativa, proporcional y respetuosa (Art. 20 y 22).</li>
+      <li>Si repite la falta o acumula varias en un mes, se revisan las medidas y se buscan apoyos (Art. 18).</li>
+      <li>Las medidas H a M pueden impugnarse por escrito ante la dirección en 3 días hábiles (Art. 23).</li>
+    </ol>
+  </section>
+
+  <footer>
+    Fuentes: Manual de Convivencia Escolar para el Estado de Nayarit (P.O. 9 de enero de 2025); Protocolo de atención al acoso escolar (Secretaría de Educación de Nayarit y SEPEN, noviembre de 2025); Protocolo para la erradicación de la violencia sexual en las escuelas de educación básica (agosto de 2025); Ley de Seguridad Integral Escolar; Ley de los Derechos de Niñas, Niños y Adolescentes (reforma del 19 de marzo de 2026); Ley de Educación del Estado de Nayarit (reforma del 13 de abril de 2026). Herramienta independiente de orientación, no oficial. La decisión final es del personal docente y directivo. La IA puede equivocarse: verifica siempre el artículo citado. Ninguna falta puede sancionarse con expulsión ni negación del servicio educativo (Art. 22, fr. XIII).
+  </footer>
+</div>
+
+<script>
+/* ===== PEGA AQUÍ LA URL DE TU APLICACIÓN WEB (la que termina en /exec) ===== */
+const API_URL = "https://script.google.com/macros/s/AKfycbzeNXu92oBeNCwYZ2Yj--cQnkxrSYs6Uq9rA3SxQFvwjIWoZz10R-65zKf1dxPWHLK2/exec";
+
+const M=[
+ ["A","Diálogo entre el estudiante, su madre, padre o tutor y el docente, sobre la falta y la estrategia de solución.","Docente"],
+ ["A-1","Exhorto verbal a la madre, padre o tutor por parte del docente, sobre la falta y el compromiso conjunto.","Docente"],
+ ["A-2","Exhorto por escrito a la madre, padre o tutor, por parte del docente, sobre la falta y el compromiso acordado.","Docente"],
+ ["A-3","Exhorto por escrito a la madre, padre o tutor, en presencia del docente, con la estrategia conjunta de solución.","Docente"],
+ ["B","Exhorto verbal a la madre, padre o tutor del personal de asistencia educativa y/o directivo.","Asistencia educativa / dirección"],
+ ["C","Exhorto escrito del personal de asistencia educativa y/o directivo, con la estrategia y la reincidencia.","Asistencia educativa / dirección"],
+ ["D","Reunión de estudiante, docente, asistencia educativa y/o directivo y madre, padre o tutor para tomar acuerdos.","Reunión con dirección"],
+ ["E","Firma de carta compromiso del estudiante con el director, en presencia de la madre, padre o tutor.","Dirección"],
+ ["F","Actividades académicas adicionales sobre el tema de la falta, respetando su integridad psicosocial.","Docente / dirección"],
+ ["G","Actividades académicas adicionales de un día, asignadas por el director, dentro del plantel y/o reparación del daño.","Dirección"],
+ ["H","Actividades académicas al margen del grupo de 1 a 3 días, tareas adicionales y/o reparación del daño.","Personal responsable"],
+ ["I","Actividades académicas al margen del grupo de 4 a 5 días, tareas adicionales y/o reparación del daño.","Personal responsable"],
+ ["J","Exhorto a la familia para llevar al alumno a atención especializada (psicológica) y/o reparación del daño; informan avances.","Dirección"],
+ ["K","Actividades académicas al margen del grupo de 5 a 10 días, tareas adicionales y/o reparación del daño.","Personal responsable"],
+ ["L","Si es necesario, con la familia, informar a las autoridades correspondientes (falta grave o muy grave).","Dirección"],
+ ["M","Traslado de plantel sugerido por CTE o supervisión, previo acuerdo con la familia; el director asegura la inscripción en otra escuela.","CTE / supervisión"]
+];
+const K=M.map(m=>m[0]);
+const LV={leve:{name:"Leve",art:34,cls:"lv-leve"},moderada:{name:"Moderada",art:35,cls:"lv-moderada"},grave:{name:"Grave",art:36,cls:"lv-grave"},muy:{name:"Muy grave",art:37,cls:"lv-muy"}};
+const F=[
+ ["leve",1,"Inasistencia injustificada a la escuela.","A","E"],
+ ["leve",2,"No entrar a una clase estando dentro de la escuela.","A","E"],
+ ["leve",3,"Llegar tarde a la escuela o a las clases sin justificación.","A","E"],
+ ["leve",4,"Usar objetos, equipos o materiales (celular, dispositivos electrónicos, plumones, pintura) sin fines educativos.","A","E"],
+ ["leve",5,"Permanecer en áreas que no correspondan a su actividad escolar.","A","E"],
+ ["leve",6,"Asistir a la escuela con personas no autorizadas.","A","I"],
+ ["moderada",1,"Dañar o hacer mal uso de materiales educativos, instalaciones o mobiliario.","A","G"],
+ ["moderada",2,"Usar computadoras, equipos de sonido u otros dispositivos de la escuela sin autorización.","A","G"],
+ ["moderada",3,"Usar cerillos o encendedores sin fines educativos o sin autorización.","A","H"],
+ ["moderada",4,"Apostar o participar en juegos de azar sin fines educativos.","A","H"],
+ ["moderada",5,"Perturbar la clase: ruido excesivo, gritar, aventar objetos.","A","H"],
+ ["moderada",6,"Usar accesorios que perturben la clase o atenten contra la integridad o seguridad.","A","I"],
+ ["moderada",7,"Salir de la clase o de la escuela sin permiso.","A","I"],
+ ["moderada",8,"Ingresar o intentar ingresar a la escuela o a la clase fuera de horario sin permiso.","A","I"],
+ ["moderada",9,"Usar internet o dispositivos para crear o compartir contenido que denoste, humille o acose a alguien de la comunidad escolar.","A","I"],
+ ["moderada",10,"Deshonestidad académica: copiar en examen, plagiar, coludirse en trabajos.","A","I"],
+ ["moderada",12,"Usar expresiones groseras o irrespetuosas, gestos obscenos o insultantes hacia alguien de la comunidad escolar.","D","K"],
+ ["grave",1,"Mentir o engañar al personal para alterar un documento, un resultado o justificar una falta.","A","I"],
+ ["grave",2,"Tomar o usar pertenencias de otros sin autorización.","A","I"],
+ ["grave",3,"Dañar, cambiar o modificar un registro o documento escolar, incluso por medios electrónicos.","A","I"],
+ ["grave",4,"Desafiar indicaciones del personal docente o de la escuela.","D","K"],
+ ["grave",5,"Agredir físicamente en disputas menores, arrojar objetos o escupir a otra persona.","D","K"],
+ ["grave",6,"Crear situaciones de riesgo de lesiones o causar lesiones.","D","K"],
+ ["grave",7,"Incitar o causar disturbios.","D","K"],
+ ["grave",8,"Usar la fuerza o amenazar para apropiarse de bienes de otros.","D","K"],
+ ["grave",9,"Usar la fuerza contra alguien o intentar causar daños físicos, emocionales o psicológicos serios.","D","K"],
+ ["grave",10,"Participar en un incidente de violencia grupal.","D","K"],
+ ["grave",11,"Participar en riñas dentro y fuera del plantel.","D","K"],
+ ["grave",12,"Crear o compartir en redes contenido con calumnias, amenazas o violencia contra alguien de la comunidad (real o hecho con IA).","D","L"],
+ ["grave",13,"Insultar, acosar o intimidar por raza, etnia, religión, identidad sexual, discapacidad, condición económica o físico.","D","M"],
+ ["grave",14,"Planear, participar u ordenar actos de intimidación o acoso, incluido el ciberacoso.","D","M"],
+ ["grave",15,"Participar en actos de violencia, daños o perjuicios a otra persona.","D","M"],
+ ["grave",16,"Participar en altercados colectivos que provoquen lesiones o heridas.","D","M"],
+ ["grave",17,"Provocar la combustión de objetos o riesgo de incendio.","I","K"],
+ ["grave",18,"Vandalismo, graffiti o daño intencional a bienes de la escuela, del personal o de otros.","I","K"],
+ ["grave",19,"Comentarios, insinuaciones o mensajes con sugerencia sexual; conductas lascivas u obscenas.","I","M"],
+ ["muy",1,"Actos de acoso sexual, u obligar o forzar a otros a una actividad sexual.","J","M"],
+ ["muy",2,"Posesión, consumo o distribución de sustancias tóxicas, drogas o medicamentos sin receta.","J","M"],
+ ["muy",3,"Falsa amenaza de bomba o situación que ponga en riesgo la seguridad escolar.","K","M"]
+].map(([lv,n,t,a,b],i)=>({id:i,lv,n,t,a,b}));
+
+const ALERTS={
+ lesion:["a-red","Hay o puede haber lesiones","Atiende primero al lesionado y avisa a la familia. La familia del alumno que causó la lesión cubre la atención médica, previo acuerdo (Manual, Art. 24)."],
+ acoso:["a-amber","Revisa si es acoso escolar","Es acoso si hay intención de dañar, desequilibrio de poder y repetición (Ley de Seguridad Integral Escolar, Art. 48). Protege a quien lo recibe y avisa a la dirección."],
+ delito:["a-red","Puede ser un delito","Avisa de inmediato a la dirección. Los directivos deben denunciar ante la autoridad competente (Ley, Art. 22). No interrogues ni revises pertenencias por tu cuenta."],
+ sexual:["a-red","Situación de índole sexual","Separa y protege a quien lo recibe y avisa de inmediato a la dirección. No confrontes a los involucrados ni pidas que repitan el relato varias veces."],
+ dano:["a-amber","Hay daño a bienes","La familia del alumno se hace cargo de la reparación del daño, previo acuerdo (Manual, Art. 24)."]
+};
+const FLAGS={"moderada-1":["dano"],"moderada-9":["acoso"],"grave-5":["lesion"],"grave-6":["lesion"],"grave-8":["delito"],"grave-9":["lesion"],"grave-10":["lesion"],"grave-11":["lesion"],"grave-12":["acoso"],"grave-13":["acoso"],"grave-14":["acoso"],"grave-15":["lesion"],"grave-16":["lesion"],"grave-17":["dano"],"grave-18":["dano"],"grave-19":["sexual"],"muy-1":["sexual","delito"],"muy-2":["delito"],"muy-3":["delito"]};
+
+const IDEAS=["El alumno reconoce la falta y se compromete a respetar los acuerdos de convivencia del grupo.","La familia se compromete a dialogar en casa y dar seguimiento durante el próximo mes.","El alumno ofrecerá una disculpa y reparará el daño causado.","Se acuerda revisar el avance en una semana con el docente."];
+
+let sel=10, filt="todas", q="";
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+
+function renderFilters(){
+  const opts=[["todas","Todas"],["leve","Leves"],["moderada","Moderadas"],["grave","Graves"],["muy","Muy graves"]];
+  $("filters").innerHTML=opts.map(([k,l])=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${filt===k}">${l}</button>`).join("");
+}
+function renderList(){
+  const nq=norm(q.trim());
+  let html="";
+  for(const lv of Object.keys(LV)){
+    if(filt!=="todas"&&filt!==lv) continue;
+    const items=F.filter(f=>f.lv===lv&&(!nq||norm(f.t).includes(nq)));
+    if(!items.length) continue;
+    html+=`<div class="group"><div class="ghead" style="color:var(--${lv==="moderada"?"mod":lv})">${LV[lv].name} · Art. ${LV[lv].art}</div>`+
+      items.map(f=>`<button type="button" class="falta" role="option" data-id="${f.id}" aria-selected="${f.id===sel}"><span class="num ${LV[lv].cls}">${f.n}</span><span>${esc(f.t)}</span></button>`).join("")+`</div>`;
+  }
+  $("list").innerHTML=html||`<p class="note">No hay conductas con esa palabra. Prueba con otra, por ejemplo “celular” o “golpe”.</p>`;
+}
+function suggestion(f){
+  const a=K.indexOf(f.a), b=K.indexOf(f.b);
+  if(f.lv==="leve"||f.lv==="moderada"){
+    const p=Math.max(0,parseInt($("prev").value)||0);
+    return K[Math.min(a+p,b)];
+  }
+  return null;
+}
+function renderDetail(){
+  const f=F[sel], L=LV[f.lv], a=K.indexOf(f.a), b=K.indexOf(f.b), sug=suggestion(f);
+  const allowed=K.slice(a,b+1);
+  const docenteOk=allowed.some(k=>k.startsWith("A"));
+  let h=`<div class="sel"><span class="num tag ${L.cls}">${L.name} · Art. ${L.art}, fracción ${f.n}</span><p style="margin:0;font-weight:600">${esc(f.t)}</p></div>`;
+  h+=`<div><p class="note" style="margin:0 0 6px">Medidas permitidas para esta falta: de <b>${f.a}</b> a <b>${f.b}</b>${sug?` · sugerida ahora: <b>${sug}</b>`:""}</p><div class="scale">`+K.map((k,i)=>`<span class="k ${i>=a&&i<=b?"in":""} ${k===sug?"sug":""}">${k}</span>`).join("")+`</div></div>`;
+  (FLAGS[f.lv+"-"+f.n]||[]).forEach(x=>{const [c,t,d]=ALERTS[x];h+=`<div class="alert ${c}"><strong>${t}</strong><span>${d}</span></div>`;});
+  if(sug){
+    h+=`<div class="alert a-info"><strong>Aplicación progresiva</strong><span>En faltas leves y moderadas las medidas se aplican de forma progresiva (Art. 22, fr. IV). Con ${$("prev").value||0} falta(s) previa(s) este mes, corresponde empezar en <b>${sug}</b>. Si reincide en el mes, se revisan las medidas (Art. 18).</span></div>`;
+  } else {
+    h+=`<div class="alert a-amber"><strong>Falta ${L.name.toLowerCase()}: decide la dirección</strong><span>Se aplica la medida establecida según el tipo de falta (Art. 22, fr. V). Tu papel: atender, informar a la dirección y documentar los hechos.</span></div>`;
+  }
+  if(!docenteOk){
+    h+=`<div class="alert a-amber"><strong>En tu exhorto marca “Otra”</strong><span>Esta falta empieza en la medida ${f.a}, así que no aplican A, A-1, A-2 ni A-3. Canaliza a la dirección.</span></div>`;
+  }
+  h+=`<ul class="measures">`+allowed.map(k=>{const m=M[K.indexOf(k)];return `<li><b>${k}</b><span>${m[1]}<span class="who">${m[2]}</span></span></li>`}).join("")+`</ul>`;
+  $("detail").innerHTML=h;
+}
+function renderSummary(){
+  const f=F[sel], L=LV[f.lv], sug=suggestion(f), prev=parseInt($("prev").value)||0, nex=(parseInt($("nexh").value)||0)+1;
+  const medida=sug?sug:(K.indexOf(f.a)>3?"Otra (canalizar a dirección)":"Por definir con dirección");
+  const fecha=new Date().toLocaleDateString("es-MX",{day:"2-digit",month:"long",year:"numeric"});
+  $("sum").textContent=
+`EXHORTO — resumen para llenar el formato
+Fecha: ${fecha}
+Falta: ${L.name} (Art. ${L.art}, fr. ${f.n})
+Conducta presentada: ${f.t}
+Medida disciplinaria: ${medida}
+Medidas permitidas: ${f.a} a ${f.b}
+El alumno es reincidente: ${prev>0?"Sí":"No"}
+Número de exhorto: ${nex}
+Compromiso acordado: ${$("comp").value.trim()||"(pendiente)"}
+Fuente: Manual de Convivencia Escolar para el Estado de Nayarit, P.O. 09/01/2025`;
+}
+function all(){renderFilters();renderList();renderDetail();renderSummary();}
+
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;renderFilters();renderList();});
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;sel=+b.dataset.id;renderList();renderDetail();renderSummary();});
+$("q").addEventListener("input",e=>{q=e.target.value;renderList();});
+["prev","nexh"].forEach(id=>$(id).addEventListener("input",()=>{renderDetail();renderSummary();}));
+$("comp").addEventListener("input",renderSummary);
+$("ideas").innerHTML=IDEAS.map((t,i)=>`<button type="button" class="chip" data-i="${i}">${["Reconoce la falta","Seguimiento en casa","Disculpa y reparación","Revisión en 1 semana"][i]}</button>`).join("");
+$("ideas").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const t=IDEAS[+b.dataset.i];const c=$("comp");c.value=(c.value.trim()?c.value.trim()+" ":"")+t;renderSummary();});
+$("copy").addEventListener("click",()=>{
+  const txt=$("sum").textContent;
+  const done=()=>{$("copied").textContent="Copiado.";setTimeout(()=>$("copied").textContent="",2500);};
+  try{navigator.clipboard.writeText(txt).then(done).catch(()=>{selectSum();});}catch(e){selectSum();}
+});
+function selectSum(){const r=document.createRange();r.selectNodeContents($("sum"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("copied").textContent="Texto seleccionado: cópialo con tu teléfono.";}
+$("comp").value=IDEAS[0];
+all();
+
+const ASK_IDEAS=["Un alumno subió un video de un compañero para burlarse. ¿Qué hago?","¿Cómo sé si es acoso escolar o un conflicto aislado?","Dos alumnos se pelearon y uno salió lastimado.","¿Qué medidas puedo aplicar yo como docente?"];
+$("askideas").innerHTML=ASK_IDEAS.map((t,i)=>`<button type="button" class="chip" data-a="${i}">${esc(t)}</button>`).join("");
+$("askideas").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;$("askq").value=ASK_IDEAS[+b.dataset.a];$("askq").focus();});
+function showAnswer(text,box){
+  box.textContent=""; let ul=null;
+  text.split("\n").forEach(line=>{const l=line.trim(); if(!l){ul=null;return;}
+    if(/^[-*•] /.test(l)){ if(!ul){ul=document.createElement("ul");box.appendChild(ul);} const li=document.createElement("li"); li.textContent=l.replace(/^[-*•] /,"").replace(/\*\*/g,""); ul.appendChild(li);}
+    else { ul=null; const p=document.createElement("p"); p.textContent=l.replace(/\*\*/g,"").replace(/^#+ /,""); box.appendChild(p);} });
+}
+let busy=false, convo=[], usedRefs=new Set(), usedIds=new Set();
+function addTurn(cls,text){ const d=document.createElement("div"); d.className="turn "+cls; if(cls==="t-user"){ const lab=document.createElement("span"); lab.className="who"; lab.textContent="Tú"; const p=document.createElement("p"); p.textContent=text; d.append(lab,p);} else { const lab=document.createElement("span"); lab.className="who"; lab.textContent="Orientación"; const body=document.createElement("div"); body.className="answer"; d.append(lab,body);} $("thread").appendChild(d); return d; }
+function setFollowUp(on){
+  $("asklabel").hidden=!on; $("newbtn").hidden=!on; $("askideas").hidden=on;
+  $("askbtn").textContent=on?"Enviar":"Analizar situación";
+  $("askq").placeholder=on?"Ej.: Olvidé decir que la mamá de la alumna ya vino a quejarse, y el alumno dice que fue una broma. ¿Cambia algo?":"Ej.: En el recreo, un alumno de 2° A le quitó el celular a una compañera, grabó un video burlándose de ella y lo subió al grupo de WhatsApp del salón. No es la primera vez: la semana pasada la insultó en clase. La alumna está llorando y no quiere regresar al salón. ¿Qué hago y qué medida aplica?";
+  $("askq").rows=on?3:7;
+}
+$("newbtn").addEventListener("click",()=>{ if(busy) return; convo=[]; usedRefs=new Set(); usedIds=new Set(); $("thread").textContent=""; $("srcs").textContent=""; $("askq").value=""; $("askstate").textContent=""; setFollowUp(false); $("askq").focus(); });
+$("askbtn").addEventListener("click",()=>{
+  const q=$("askq").value.trim(); if(!q||busy) return;
+  busy=true; $("askbtn").disabled=true; $("askstate").textContent="Buscando en los documentos y preparando la orientación…";
+  addTurn("t-user",q); $("askq").value="";
+  const out=addTurn("t-ai").querySelector(".answer"); out.textContent="Pensando…";
+  const fail=(msg)=>{ out.parentNode.remove(); const t=$("thread"); if(t.lastChild&&t.lastChild.classList.contains("t-user")) t.lastChild.remove(); $("askq").value=q; $("askstate").textContent=msg; busy=false; $("askbtn").disabled=false; };
+  const ok=r=>{
+      if(!r||r.error){ fail((r&&r.error)||"No se pudo obtener respuesta."); return; }
+      showAnswer(r.text,out);
+      convo.push({role:"user",content:r.content},{role:"model",content:r.text});
+      (r.ids||[]).forEach(i=>usedIds.add(i)); (r.refs||[]).forEach(x=>usedRefs.add(x));
+      const used=["Manual de Convivencia Escolar, Arts. 25 y 34–37",...usedRefs];
+      $("srcs").innerHTML=used.map(u=>`<span class="src">${esc(u)}</span>`).join("");
+      $("askstate").textContent=""; setFollowUp(true); busy=false; $("askbtn").disabled=false;
+  };
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(API_URL)){ fail("La app aún no está conectada: falta pegar la URL /exec en el archivo index.html."); return; }
+  fetch(API_URL,{method:"POST",body:JSON.stringify({q, history:convo, usedIds:[...usedIds]})})
+    .then(r=>r.json()).then(ok)
+    .catch(()=>fail("Sin conexión con el servidor. Revisa tu internet e intenta de nuevo."));
+});
+</script>
+
+</body>
+</html>
